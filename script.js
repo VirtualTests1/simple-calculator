@@ -89,7 +89,22 @@ function factorial(n) {
 }
 
 function appendPi() {
-  display.value = Math.PI;
+  if (display.value === "Error" || display.value.includes("错误") || display.value.includes("不能") || display.value.includes("未知") || display.value.includes("数字")) {
+    clearDisplay();
+  }
+  
+  const lastChar = display.value.trim().slice(-1);
+  if (display.value.trim() === '' || ['+', '-', '*', '/', '%', '^'].includes(lastChar)) {
+    display.value += Math.PI.toString();
+  } else {
+    const parts = display.value.split(' ');
+    if (parts.length > 1) {
+      parts[parts.length - 1] = Math.PI.toString();
+      display.value = parts.join(' ');
+    } else {
+      display.value = Math.PI.toString();
+    }
+  }
 }
 
 function toggleMode() {
