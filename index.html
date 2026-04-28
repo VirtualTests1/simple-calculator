@@ -1,18 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Calculator</title>
+    <title>计算器</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
 
     <main>
       <header>
-        <label for="display">Calculator Display</label>
+        <label for="display">计算器</label>
         <input type="text" id="display" name="display" autocomplete="off" spellcheck="false" readonly />
       </header>
+      
+      <div class="mode-toggle">
+        <button type="button" id="toggleMode" onclick="toggleMode()" class="mode-btn">科学</button>
+        <button type="button" onclick="copyResult()" class="copy-btn">复制</button>
+      </div>
+      
+      <section id="scientificButtons" style="display: none;">
+        <button type="button" onclick="handleScientificFunction('sin')" class="scientific">sin</button>
+        <button type="button" onclick="handleScientificFunction('cos')" class="scientific">cos</button>
+        <button type="button" onclick="handleScientificFunction('tan')" class="scientific">tan</button>
+        <button type="button" onclick="handleScientificFunction('log')" class="scientific">log</button>
+        <button type="button" onclick="handleScientificFunction('ln')" class="scientific">ln</button>
+        <button type="button" onclick="handleScientificFunction('sqrt')" class="scientific">√</button>
+        <button type="button" onclick="handleScientificFunction('pow2')" class="scientific">x²</button>
+        <button type="button" onclick="handleScientificFunction('pow3')" class="scientific">x³</button>
+        <button type="button" onclick="handleScientificFunction('1/x')" class="scientific">1/x</button>
+        <button type="button" onclick="handleScientificFunction('fact')" class="scientific">x!</button>
+        <button type="button" onclick="appendPower()" class="scientific">x^y</button>
+        <button type="button" onclick="appendPi()" class="scientific">π</button>
+      </section>
+      
       <section>
         <button type="button" onclick="clearDisplay()" class="operator">C</button>
         <button type="button" onclick="appendOperator('+')" class="operator">&plus;</button>
